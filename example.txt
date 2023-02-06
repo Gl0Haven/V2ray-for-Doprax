@@ -1,0 +1,3 @@
+vless://<YOUR_DEPLOYMENT_UUID>@localhost:443?encryption=none&security=tls&type=ws&path=%2Fvless#paas_vless
+
+vmess://<YOUR_DEPLOYMENT_CONFIG>
