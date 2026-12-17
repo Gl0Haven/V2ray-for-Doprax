@@ -17,22 +17,12 @@ Telegram: https://t.me/HiaiFeng <br>
 
 # 使用方法：
 <p>1、服务器端配置</p>
-<p>请使用 <a href="https://www.v2fly.org/awesome/tools.html">第三方工具</a> 生成一个新的 UUID 。在 Doprax.com 登录后依次点击左侧菜单中的 Main ,窗口右侧的 Edit source code ，选择 Dockerfile 文件，编辑 UUID 及伪装地址信息保存后重启服务。</p>
-<img src="https://hicairo.com/zb_users/upload/2022/12/202212291672276227538571.webp">
-<pre class="notranslate"><code># 用新生成的 UUID 替换 <YOUR_DEPLOYMENT_UUID>
-ENV UUID <YOUR_DEPLOYMENT_UUID>
-# VMESS_WSPATH / VLESS_WSPATH 两个常量分别定义了 Vmess/VLess 的伪装路径，
-# 请分别修改内容中的vmess或vless。注意：伪装路径以 / 符号开始,为避免不必要的麻烦，请不要使用特殊符号.
-ENV VMESS_WSPATH /vmess
-ENV VLESS_WSPATH /vless
-</code></pre>
+为每个部署单独生成随机 UUID（例如在本地运行 `python -c "import uuid; print(uuid.uuid4())"`）。将它作为运行时环境变量 `UUID` 通过部署平台的密钥设置注入。使用 Compose 时，须先在终端环境中设置该变量。不要把真实值写入 Dockerfile、示例、仓库或截图。
+
+不再提供默认 UUID。缺失、格式错误或全零时，容器会拒绝启动。如果曾使用旧示例值，请先生成新值，更新部署环境并重新创建容器，再同步更新客户端；更新仓库本身不会轮换已部署的凭证。
 
 <p>2、客户端配置</p>
-<p>节点客户端配置需要手动进行，下面以 V2rayN 为例。
-<p>下图为 VMess 配置示意图，请修改标示内容，其他设置于图片中显示一致。</p>
-<img src="https://www.hicairo.com/zb_users/upload/2022/12/202212291672276258394161.webp">
-<p>下图为 VMess 配置示意图，请修改标示内容，其他设置于图片中显示一致。</p>
-<img src="https://www.hicairo.com/zb_users/upload/2022/12/202212291672276274474231.webp">
+客户端使用与本次部署相同的 UUID。`example.txt` 仅说明占位符，不包含可直接使用的凭证。
 
 # 反馈与交流：
 <p>在使用过程中，如果遇到问题，请使用Telegram与我联系。（ https://t.me/HiaiFeng ）</p>

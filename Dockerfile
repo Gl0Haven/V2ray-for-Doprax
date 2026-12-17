@@ -5,8 +5,7 @@ USER root
 
 RUN apk update && apk add --no-cache supervisor wget unzip curl
 
-# 定义 UUID 及 伪装路径,请自行修改.(注意:伪装路径以 / 符号开始,为避免不必要的麻烦,请不要使用特殊符号.)
-ENV UUID <YOUR_DEPLOYMENT_UUID>
+# UUID must be supplied at runtime, never baked into the image.
 ENV VMESS_WSPATH /vmess
 ENV VLESS_WSPATH /vless
 
@@ -14,7 +13,7 @@ COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY nginx.conf /etc/nginx/nginx.conf
 
 RUN mkdir /etc/v2ray /usr/local/v2ray
-COPY config.json /etc/v2ray/
+COPY config.json /etc/v2ray/config.template.json
 COPY entrypoint.sh /usr/local/v2ray/
 
 # 感谢 fscarmen 大佬提供 Dockerfile 层优化方案

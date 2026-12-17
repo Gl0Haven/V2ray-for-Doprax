@@ -1,3 +1,2 @@
-vless://<YOUR_DEPLOYMENT_UUID>@localhost:443?encryption=none&security=tls&type=ws&path=%2Fvless#paas_vless
-
-vmess://<YOUR_DEPLOYMENT_CONFIG>
+VMess / VLESS client ID: <YOUR_DEPLOYMENT_UUID>
+Use the unique UUID configured at runtime for your deployment. Never store it in this file.

@@ -7,4 +7,6 @@ x-uffizzi:
 services:
   v2ray-for-uffizzi.com:
     build: .
+    environment:
+      UUID: ${UUID:?Set a unique UUID for this deployment}
     restart: always
